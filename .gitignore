@@ -1,4 +1,7 @@
 __pycache__/
 *.pyc
+.venv/
+*.log
+.pytest_cache/
 *.wav
 Thumbs.db

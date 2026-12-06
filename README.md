@@ -1,50 +1,74 @@
-# Voice Assistant Lokal
+# Local Voice Assistant
 
-Bicara dari HP, dijawab model lokal (Ollama), dan dibacakan di speaker PC.
-Tanpa cloud.
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D4)](#requirements)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Talk from your phone, get answered by a local model (Ollama), and hear the answer on your
+PC speakers. No cloud.
 
 ```
-HP (browser)                              PC
-  mikrofon -> STT browser (Web Speech API)
-  teks ──────────────────────────────►  voice_server.py ──► Ollama (model lokal)
-  jawaban ◄───────────────────────────  jawaban
-                                        TTS Windows (System.Speech) ──► speaker PC
+Phone (browser)                          PC
+  microphone -> browser STT (Web Speech API)
+  text ──────────────────────────────►  voice_server.py ──► Ollama (local model)
+  answer ◄───────────────────────────  answer
+                                        Windows TTS (System.Speech) ──► PC speakers
 ```
 
-## Menjalankan
+## Requirements
+
+- Windows 10/11 (TTS uses `System.Speech`)
+- Python 3.9+ (standard library only)
+- [Ollama](https://ollama.com/) running locally with at least one model
+- A phone on the same Wi-Fi network (Chrome on Android supports browser speech recognition)
+
+## Running
 
 ```powershell
 python voice_server.py
 ```
 
-Buka `http://IP-PC:8752/` dari HP (Chrome/Android mendukung pengenalan suara
-browser; jika tidak, ketik teksnya).
+Then open `http://PC-IP:8752/` from your phone (Chrome/Android supports browser speech
+recognition; if not, just type the text).
 
-## Konfigurasi (env)
+## Configuration (env)
 
-| Variabel | Arti |
+| Variable | Meaning |
 | --- | --- |
-| `PORT` | port web (default 8752) |
-| `OLLAMA_URL` | alamat Ollama (default http://127.0.0.1:11434) |
-| `VOICE_SILENT=1` | mode tes: TTS ditulis ke file WAV, bukan speaker |
+| `PORT` | web port (default 8752) |
+| `OLLAMA_URL` | Ollama address (default http://127.0.0.1:11434) |
+| `VOICE_SILENT=1` | test mode: TTS is written to a WAV file instead of the speakers |
 
 ## API
 
-| Endpoint | Method | Body | Hasil |
+| Endpoint | Method | Body | Result |
 | --- | --- | --- | --- |
 | `/api/ask` | POST | `{"text": "..."}` | `{"ok", "model", "answer"}` |
 | `/api/speak` | POST | `{"text": "..."}` | `{"ok", "spoken"}` |
-| `/api/info` | GET | - | model & kemampuan |
+| `/api/info` | GET | - | models & capabilities |
 
-## Sudah diuji
+## Tested
 
-Di PC (mode TTS ke WAV): model lokal menjawab pertanyaan, `/api/speak` menghasilkan
-file WAV 119 KB lewat System.Speech, teks kosong ditolak 400. UI: status model
-tampil, LED hijau, input teks terkirim dan jawaban muncul di log percakapan.
+On the PC (TTS-to-WAV mode): the local model answers questions, `/api/speak` produces a
+119 KB WAV file through System.Speech, and empty text is rejected with 400. UI: the model
+status shows, the LED is green, typed input is sent and the answer appears in the conversation log.
 
-## Batasan
+## Tests
 
-- STT memakai Web Speech API browser - pada beberapa browser dijalankan oleh layanan
-  daring (di luar kendali kita). Untuk STT lokal sepenuhnya, bisa diganti dengan whisper.cpp.
-- TTS memakai suara Windows (System.Speech) - suara tergantung bahasa yang terpasang.
-- Jawaban model bisa salah; jangan gunakan untuk keputusan penting tanpa cek.
+The HTTP server is tested with a mocked Ollama and mocked TTS (no model, no speakers needed):
+
+```powershell
+pip install pytest
+python -m pytest -q
+```
+
+## Limitations
+
+- STT uses the browser Web Speech API - on some browsers it runs on an online service
+  (outside our control). For fully local STT it could be replaced with whisper.cpp.
+- TTS uses Windows voices (System.Speech) - the voice depends on the installed languages.
+- Model answers can be wrong; don't use them for important decisions without checking.
+
+## License
+
+MIT - see [LICENSE](LICENSE).
