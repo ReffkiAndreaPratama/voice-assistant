@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Voice Assistant</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wordmark"><span class="led" id="led"></span>VOICE<span class="dim">/ASSISTANT</span></div>
+    <label class="speak-toggle">
+      <input type="checkbox" id="speakToggle" checked>
+      <span>Ucapkan di PC</span>
+    </label>
+  </header>
+
+  <main class="wrap">
+    <div class="log" id="log" aria-live="polite">
+      <div class="bubble assistant">Halo! Tekan tombol mikrofon lalu bicara, atau ketik di bawah.</div>
+    </div>
+
+    <div class="composer">
+      <button class="mic" id="micBtn" aria-label="Mulai bicara">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10v1a7 7 0 0 0 14 0v-1"/>
+          <path d="M12 18v4"/>
+        </svg>
+      </button>
+      <div class="input-row">
+        <input id="textInput" type="text" placeholder="Ketik pertanyaan…" autocomplete="off" enterkeyhint="send">
+        <button class="send" id="sendBtn" aria-label="Kirim">→</button>
+      </div>
+    </div>
+
+    <p class="status" id="statusText">menghubungkan…</p>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
