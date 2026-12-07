@@ -72,3 +72,35 @@ python -m pytest -q
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+## Wake word hands-free (opsional)
+
+`wake_listen.py` - ucapkan **"Hey Jarvis"**, lalu bicara bebas:
+mikrofon -> wake word (openWakeWord) -> rekam sampai senyap -> whisper (STT) ->
+Ollama -> suara PC (TTS).
+
+Setup sekali:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install openwakeword sounddevice
+.venv\Scripts\python -c "from openwakeword.utils import download_models; download_models()"
+```
+
+Pakai (butuh whisper.cpp + model ggml, lihat repo subtitle-gen):
+
+```powershell
+.venv\Scripts\python wake_listen.py --whisper tools\whisper-cli.exe --model tools\ggml-base.bin
+# uji deteksi tanpa mikrofon:
+.venv\Scripts\python wake_listen.py --test-wav hey.wav
+```
+
+Hasil uji di mesin pengembangan:
+
+| Audio (sintetis) | Skor maks | Frame di atas ambang |
+| --- | --- | --- |
+| "Hey Jarvis" | **0.998** | 8 |
+| "Selamat pagi semuanya" (kontrol) | 0.001 | 0 |
+
+Stream mikrofon (Realtek) terbuka tanpa error; deteksi langsung dari suara asli
+belum diuji karena tidak ada yang berbicara ke mikrofon saat tes.

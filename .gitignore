@@ -5,3 +5,6 @@ __pycache__/
 .pytest_cache/
 *.wav
 Thumbs.db
+.venv/
+__pycache__/
+*.wav
