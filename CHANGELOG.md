@@ -4,6 +4,14 @@ All notable changes to Voice Assistant are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- Hands-free mode: `wake_listen.py` listens for a wake word with
+  [openWakeWord](https://github.com/dscripka/openWakeWord) and forwards to the
+  assistant. Documented in the README.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
